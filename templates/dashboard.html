@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container mt-5">
+
+<h1>Dashboard</h1>
+
+<a href="/logout" class="btn btn-danger mb-4">Logout</a>
+
+<div class="row">
+
+{% for slot in slots %}
+
+<div class="col-md-4">
+
+<div class="card p-3 mb-3">
+
+<h3>{{ slot.slot_number }}</h3>
+
+{% if slot.is_occupied %}
+
+<p class="text-danger">Occupied</p>
+
+<p>Vehicle: {{ slot.vehicle_number }}</p>
+
+<a href="/release/{{ slot.id }}" class="btn btn-warning">
+Release
+</a>
+
+{% else %}
+
+<p class="text-success">Available</p>
+
+<form method="POST" action="/book/{{ slot.id }}">
+
+<input
+type="text"
+name="vehicle_number"
+placeholder="Vehicle Number"
+class="form-control mb-2"
+required
+>
+
+<button class="btn btn-success">
+Book Slot
+</button>
+
+</form>
+
+{% endif %}
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</body>
+</html>

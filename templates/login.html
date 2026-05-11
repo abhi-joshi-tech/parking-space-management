@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="auth-container">
+
+    <div class="auth-card">
+
+        <h2>Login</h2>
+
+        <form method="POST">
+
+            <input
+            type="text"
+            name="username"
+            placeholder="Enter Username"
+            class="form-control"
+            required>
+
+            <input
+            type="password"
+            name="password"
+            placeholder="Enter Password"
+            class="form-control"
+            required>
+
+            <button class="btn-auth">
+                Login
+            </button>
+
+        </form>
+
+        <div class="auth-footer">
+            Don't have an account?
+            <a href="/register">Register</a>
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
